@@ -162,6 +162,14 @@ export type Repo = {
 	url: string;
 };
 
+export type NpmPackage = {
+	name: string;
+	/** The published latest version, rendered where a repo shows its tag. */
+	version: string;
+	desc: string;
+	url: string;
+};
+
 export type RecordMeasure = {
 	no: string;
 	measure: string;
@@ -216,9 +224,14 @@ export type ProfileContent = {
 	};
 	openSource: {
 		heading: SectionHeading;
+		reposLabel: string;
 		repos: Repo[];
 		allReposLabel: string;
 		allReposUrl: string;
+		packagesLabel: string;
+		packages: NpmPackage[];
+		allPackagesLabel: string;
+		allPackagesUrl: string;
 	};
 	background: {
 		heading: SectionHeading;

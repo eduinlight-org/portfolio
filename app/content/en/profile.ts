@@ -257,8 +257,9 @@ export const profile: ProfileContent = {
 		heading: {
 			index: 6,
 			title: "Open source",
-			meta: "github.com/eduinlight",
+			meta: "github.com/eduinlight · npmjs.com/~eduinlight",
 		},
+		reposLabel: "Repositories",
 		allReposLabel: "More on GitHub →",
 		allReposUrl: "https://github.com/eduinlight?tab=repositories",
 		repos: [
@@ -323,6 +324,29 @@ export const profile: ProfileContent = {
 				url: "https://github.com/eduinlight/battery_notifier",
 			},
 		],
+		packagesLabel: "Published packages",
+		allPackagesLabel: "More on npm →",
+		allPackagesUrl: "https://www.npmjs.com/~eduinlight",
+		packages: [
+			{
+				name: "create-hono-htmx-app",
+				version: "1.1.5",
+				desc: "Scaffolder for a Hono + htmx application on Bun, wired for TypeScript end to end.",
+				url: "https://www.npmjs.com/package/create-hono-htmx-app",
+			},
+			{
+				name: "@eduinlight/input-validator",
+				version: "1.6.5",
+				desc: "Typed form and input validation that runs unchanged on the client and on the server.",
+				url: "https://www.npmjs.com/package/@eduinlight/input-validator",
+			},
+			{
+				name: "@eduinlight/express-light",
+				version: "0.0.1",
+				desc: "Decorator-driven helpers for building an Express API without the boilerplate.",
+				url: "https://www.npmjs.com/package/@eduinlight/express-light",
+			},
+		],
 	},
 
 	background: {
@@ -360,6 +384,7 @@ export const profile: ProfileContent = {
 		links: [
 			{ label: "GitHub", value: "github.com/eduinlight" },
 			{ label: "LinkedIn", value: "linkedin.com/in/eduinlight" },
+			{ label: "npm", value: "npmjs.com/~eduinlight" },
 		],
 	},
 

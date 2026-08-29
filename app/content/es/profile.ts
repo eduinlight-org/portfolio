@@ -260,8 +260,9 @@ export const profile: ProfileContent = {
 		heading: {
 			index: 6,
 			title: "Código abierto",
-			meta: "github.com/eduinlight",
+			meta: "github.com/eduinlight · npmjs.com/~eduinlight",
 		},
+		reposLabel: "Repositorios",
 		allReposLabel: "Más en GitHub →",
 		allReposUrl: "https://github.com/eduinlight?tab=repositories",
 		repos: [
@@ -326,6 +327,29 @@ export const profile: ProfileContent = {
 				url: "https://github.com/eduinlight/battery_notifier",
 			},
 		],
+		packagesLabel: "Paquetes publicados",
+		allPackagesLabel: "Más en npm →",
+		allPackagesUrl: "https://www.npmjs.com/~eduinlight",
+		packages: [
+			{
+				name: "create-hono-htmx-app",
+				version: "1.1.5",
+				desc: "Generador de proyectos Hono + htmx sobre Bun, con TypeScript de extremo a extremo.",
+				url: "https://www.npmjs.com/package/create-hono-htmx-app",
+			},
+			{
+				name: "@eduinlight/input-validator",
+				version: "1.6.5",
+				desc: "Validación tipada de formularios e inputs que corre sin cambios en el cliente y en el servidor.",
+				url: "https://www.npmjs.com/package/@eduinlight/input-validator",
+			},
+			{
+				name: "@eduinlight/express-light",
+				version: "0.0.1",
+				desc: "Helpers basados en decoradores para construir una API con Express sin repetir código.",
+				url: "https://www.npmjs.com/package/@eduinlight/express-light",
+			},
+		],
 	},
 
 	background: {
@@ -363,6 +387,7 @@ export const profile: ProfileContent = {
 		links: [
 			{ label: "GitHub", value: "github.com/eduinlight" },
 			{ label: "LinkedIn", value: "linkedin.com/in/eduinlight" },
+			{ label: "npm", value: "npmjs.com/~eduinlight" },
 		],
 	},
 

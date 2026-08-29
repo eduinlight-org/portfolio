@@ -385,6 +385,7 @@ export const profile: ProfileContent = {
 			{ label: "GitHub", value: "github.com/eduinlight" },
 			{ label: "LinkedIn", value: "linkedin.com/in/eduinlight" },
 			{ label: "npm", value: "npmjs.com/~eduinlight" },
+			{ label: "Docker Hub", value: "hub.docker.com/u/eduinlight" },
 		],
 	},
 

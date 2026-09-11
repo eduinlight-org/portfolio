@@ -96,10 +96,11 @@ export const profile: ProfileContent = {
 		heading: {
 			index: 3,
 			title: "Selected work",
-			meta: "Six case studies · 2018 – 2026",
+			meta: "Seven case studies · 2018 – 2026",
 		},
 		order: [
 			"lightnotes",
+			"lightchat",
 			"qollabi-ai",
 			"caxper",
 			"holaplace",

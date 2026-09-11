@@ -36,8 +36,8 @@ function SectionBody({ section }: SectionRendererProps) {
 }
 
 /**
- * Renders one numbered section of a project page. Every section across all six
- * project pages is one of six shapes, so this switch is the whole of the
+ * Renders one numbered section of a project page. Every section across every
+ * project page is one of six shapes, so this switch is the whole of the
  * per-project layout logic.
  */
 export function SectionRenderer({ section }: SectionRendererProps) {

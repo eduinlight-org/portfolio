@@ -4,8 +4,8 @@
  * The design (see the `.dc.html` sources) writes each project page as a stack of
  * numbered sections, and although the *titles* differ per project, every section
  * is one of six visual shapes. Modelling that as a discriminated union lets one
- * `/work/:slug` route render all six pages, and makes adding a seventh project a
- * data file rather than a component.
+ * `/work/:slug` route render every project page, and makes adding another project
+ * a data file rather than a component.
  */
 
 /** An inline run inside a line of copy — the design uses <strong> and <code>. */

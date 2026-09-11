@@ -2,7 +2,7 @@
 
 This file provides guidance to Claude Code (claude.ai/code) when working with code in this repository.
 
-Eduin Garcia's portfolio: a React Router 7 SSR app rendering a one-page profile plus six project case-study pages, built on the **Industry** design system.
+Eduin Garcia's portfolio: a React Router 7 SSR app rendering a one-page profile plus seven project case-study pages, built on the **Industry** design system.
 
 ## Commands
 
@@ -37,7 +37,7 @@ app/
   styles/industry.css       The vendored design system — do not edit or reformat
   routes/
     home/                   The one-page profile (8 sections)
-    work.$slug/             All six project pages
+    work.$slug/             All seven project pages
     sitemap[.]xml.tsx  robots.txt.tsx
   components/
     blueprint/              <Blueprint> — the framed-object primitive
@@ -89,11 +89,11 @@ Tailwind's `--color-*` / `--font-*` namespaces collide with Industry's own varia
 
 All authored copy lives in `app/content/<locale>/`, never inline in a component.
 
-Project pages are **data, not code**. Each project exports a `Project` whose `sections` is an array of a six-way discriminated union — `bullets`, `rows`, `nameDesc`, `cards`, `tagGroups`, `prose` — and `SectionRenderer` switches on `kind`. Adding a seventh project is a new file in `app/content/<locale>/work/` plus an entry in that directory's `index.ts`; it should not require a new component.
+Project pages are **data, not code**. Each project exports a `Project` whose `sections` is an array of a six-way discriminated union — `bullets`, `rows`, `nameDesc`, `cards`, `tagGroups`, `prose` — and `SectionRenderer` switches on `kind`. Adding another project is a new file in `app/content/<locale>/work/` plus an entry in that directory's `index.ts`; it should not require a new component.
 
 Two orderings exist and are deliberately separate:
 
-- `content/<locale>/work/index.ts` — the design's prev/next chain (lightnotes → Qollabi 2.0 → Qollabi → HolaPlace → Caxper → My Altafit). It **does not wrap**: the first page has no previous, the last has no next.
+- `content/<locale>/work/index.ts` — the design's prev/next chain (lightnotes → lightchat → Qollabi 2.0 → Qollabi → HolaPlace → Caxper → My Altafit). It **does not wrap**: the first page has no previous, the last has no next.
 - `profile.work.order` — the order of the Selected work grid on the home page.
 
 Copy that needs inline `<strong>`, `<em>` or `<code>` uses the `bold()` / `em()` / `mono()` / `txt()` builders from `content/types.ts` and renders through `<Rich>` — never `dangerouslySetInnerHTML`.

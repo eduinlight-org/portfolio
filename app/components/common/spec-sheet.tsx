@@ -15,7 +15,7 @@ type SpecSheetProps = {
  */
 export function SpecSheet({ sheet, children }: SpecSheetProps) {
 	return (
-		<Blueprint>
+		<Blueprint data-reveal>
 			<header className="flex flex-wrap items-stretch border-rule border-b font-display font-semibold text-[13px] uppercase tracking-[0.1em]">
 				<span className="min-w-[16ch] flex-1 px-6 py-3">{sheet.title}</span>
 				{sheet.badges.map((badge) => (

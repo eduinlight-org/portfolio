@@ -19,10 +19,10 @@ export function Contact({ contact }: ContactProps) {
 	return (
 		<section
 			id="contact"
-			className="mt-24 bg-steel-900 px-[clamp(20px,5vw,72px)] py-[84px] text-ash-100"
+			className="drafting-grid drafting-grid-reversed mt-24 bg-steel-900 px-[clamp(20px,5vw,72px)] py-[84px] text-ash-100"
 		>
 			<div className="mx-auto grid max-w-[1200px] grid-cols-1 items-end gap-[clamp(32px,5vw,88px)] lg:grid-cols-[minmax(0,7fr)_minmax(0,5fr)]">
-				<div>
+				<div data-reveal>
 					<div className="mb-5 font-display font-semibold text-[13px] text-steel-300 uppercase tracking-[0.14em]">
 						{pad(contact.heading.index)} · {contact.heading.title}
 					</div>

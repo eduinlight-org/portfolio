@@ -7,7 +7,7 @@ type CapabilityCardProps = {
 
 export function CapabilityCard({ capability }: CapabilityCardProps) {
 	return (
-		<Blueprint className="p-7">
+		<Blueprint data-reveal className="p-7">
 			<div className="mb-2.5 font-display font-semibold text-[12px] text-steel-700 uppercase tracking-[0.14em]">
 				{capability.index}
 			</div>

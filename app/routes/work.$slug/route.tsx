@@ -9,6 +9,7 @@ import { getContent, getProject } from "~/content";
 import { env } from "~/env";
 import { getLocale } from "~/lib/prefs.server";
 import { generateMeta } from "~/lib/seo";
+import { useReveal } from "~/lib/use-reveal";
 import type { Route } from "./+types/route";
 import { ProjectGallery } from "./components/project-gallery";
 import { ProjectHero } from "./components/project-hero";
@@ -40,6 +41,8 @@ export function meta({ data }: Route.MetaArgs) {
 export default function Work({ loaderData }: Route.ComponentProps) {
 	const { locale, name, footer, project, previous, next } = loaderData;
 
+	useReveal(`${project.slug}:${locale}`);
+
 	return (
 		<>
 			<WorkHeader
@@ -52,7 +55,7 @@ export default function Work({ loaderData }: Route.ComponentProps) {
 			<ProjectHero project={project} />
 
 			<section className="mx-auto mb-[72px] max-w-[1200px] px-[clamp(20px,5vw,72px)]">
-				<FigureFrame figure={project.hero} priority />
+				<FigureFrame figure={project.hero} priority className="intro-frame" />
 			</section>
 
 			{project.sheet ? (

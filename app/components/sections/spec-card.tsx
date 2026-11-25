@@ -28,7 +28,10 @@ const BODY_CLASS: Record<TitleStyle, string> = {
  */
 export function SpecCard({ item, titleStyle = "heading" }: SpecCardProps) {
 	return (
-		<Blueprint className={titleStyle === "heading" ? "p-[22px]" : "p-[26px]"}>
+		<Blueprint
+			data-reveal
+			className={titleStyle === "heading" ? "p-[22px]" : "p-[26px]"}
+		>
 			{item.title ? (
 				<div className={TITLE_CLASS[titleStyle]}>{item.title}</div>
 			) : null}

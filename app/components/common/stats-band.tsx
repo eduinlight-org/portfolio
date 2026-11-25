@@ -13,7 +13,7 @@ export function StatsBand({ stats }: StatsBandProps) {
 		<section className="mt-[84px] bg-steel-900 px-[clamp(20px,5vw,72px)] py-14 text-ash-100">
 			<div className="mx-auto grid max-w-[1200px] grid-cols-2 gap-7 md:grid-cols-3 lg:grid-cols-5">
 				{stats.map((stat) => (
-					<div key={stat.label}>
+					<div key={stat.label} data-reveal>
 						<div className="font-display text-[46px] leading-none">
 							{stat.value}
 						</div>

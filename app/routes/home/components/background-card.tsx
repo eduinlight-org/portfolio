@@ -31,14 +31,17 @@ export function BackgroundCard({ card }: BackgroundCardProps) {
 	// outline with no registration marks — it reads as a slot still to be filled.
 	if (card.pending) {
 		return (
-			<div className="relative border border-steel-400 border-dashed p-[26px]">
+			<div
+				data-reveal
+				className="relative border border-steel-400 border-dashed p-[26px]"
+			>
 				<Body card={card} />
 			</div>
 		);
 	}
 
 	return (
-		<Blueprint className="p-[26px]">
+		<Blueprint data-reveal className="p-[26px]">
 			<Body card={card} />
 		</Blueprint>
 	);

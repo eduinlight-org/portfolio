@@ -15,7 +15,10 @@ export function FeaturedWorkCard({ project }: FeaturedWorkCardProps) {
 	const { card } = project;
 
 	return (
-		<Blueprint className="grid grid-cols-1 gap-0 p-0 lg:col-span-3 lg:grid-cols-[minmax(0,7fr)_minmax(0,5fr)]">
+		<Blueprint
+			data-reveal
+			className="group grid grid-cols-1 gap-0 p-0 lg:col-span-3 lg:grid-cols-[minmax(0,7fr)_minmax(0,5fr)]"
+		>
 			<ImageSlot
 				figure={{
 					placeholder: card.placeholder,
@@ -33,7 +36,7 @@ export function FeaturedWorkCard({ project }: FeaturedWorkCardProps) {
 				<div className="mb-3.5 font-display font-semibold text-[12px] text-steel-700 uppercase tracking-[0.14em]">
 					{card.kicker}
 				</div>
-				<div className="mb-4 font-display font-semibold text-[44px] uppercase leading-[44px] tracking-[0.01em]">
+				<div className="mb-4 font-display font-semibold text-[44px] transition-colors duration-300 group-hover:text-steel-700 uppercase leading-[44px] tracking-[0.01em]">
 					{card.title}
 				</div>
 				<p className="m-0 mb-5 max-w-[40ch] text-[17px] text-ash-800 leading-[26px]">
@@ -46,7 +49,7 @@ export function FeaturedWorkCard({ project }: FeaturedWorkCardProps) {
 						))}
 					</div>
 				) : null}
-				<div className="font-display font-semibold text-[13px] text-steel-700 uppercase tracking-[0.14em]">
+				<div className="self-start font-display font-semibold text-[13px] text-steel-700 uppercase tracking-[0.14em] transition-transform duration-300 group-hover:translate-x-1.5">
 					{t("actions.openProject")}
 				</div>
 			</Link>

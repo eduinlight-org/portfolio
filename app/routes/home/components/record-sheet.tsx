@@ -30,7 +30,7 @@ export function RecordSheet({ record }: RecordSheetProps) {
 						</thead>
 						<tbody>
 							{record.measures.map((measure) => (
-								<tr key={measure.no}>
+								<tr key={measure.no} data-reveal="fade">
 									<td className="py-3 pr-0 pl-6 font-display font-semibold text-steel-700 tracking-[0.1em]">
 										{measure.no}
 									</td>

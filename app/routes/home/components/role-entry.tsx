@@ -6,8 +6,11 @@ type RoleEntryProps = {
 
 export function RoleEntry({ role }: RoleEntryProps) {
 	return (
-		<div className="grid grid-cols-1 gap-[clamp(24px,4vw,56px)] border-rule border-b py-8 md:grid-cols-[200px_minmax(0,1fr)]">
-			<div>
+		<div
+			data-reveal
+			className="grid grid-cols-1 gap-[clamp(24px,4vw,56px)] border-rule border-b py-8 md:grid-cols-[200px_minmax(0,1fr)]"
+		>
+			<div className="md:sticky md:top-[76px] md:self-start">
 				<div className="font-display font-semibold text-[13px] text-ash-600 uppercase tracking-[0.12em]">
 					{role.period}
 				</div>

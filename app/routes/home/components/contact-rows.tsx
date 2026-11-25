@@ -39,7 +39,10 @@ export function ContactRows({ contact }: ContactRowsProps) {
 	];
 
 	return (
-		<dl className="m-0 grid grid-cols-1 gap-x-6 text-[16px] sm:grid-cols-[max-content_1fr]">
+		<dl
+			data-reveal
+			className="m-0 grid grid-cols-1 gap-x-6 text-[16px] sm:grid-cols-[max-content_1fr]"
+		>
 			{rows.map((row, index) => {
 				const closing =
 					index === rows.length - 1 ? "border-steel-700 border-b" : "";

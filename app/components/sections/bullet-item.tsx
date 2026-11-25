@@ -7,7 +7,7 @@ type BulletItemProps = {
 
 export function BulletItem({ line }: BulletItemProps) {
 	return (
-		<li className="max-w-[82ch] text-[17px] leading-[27px]">
+		<li data-reveal className="max-w-[82ch] text-[17px] leading-[27px]">
 			<Rich line={line} />
 		</li>
 	);

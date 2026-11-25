@@ -11,7 +11,7 @@ export function WorkCard({ project }: WorkCardProps) {
 	const { card } = project;
 
 	return (
-		<Blueprint className="flex flex-col p-0">
+		<Blueprint data-reveal className="group flex flex-col p-0">
 			<ImageSlot
 				figure={{
 					placeholder: card.placeholder,
@@ -28,7 +28,7 @@ export function WorkCard({ project }: WorkCardProps) {
 				<div className="mb-2.5 font-display font-semibold text-[12px] text-steel-700 uppercase tracking-[0.12em]">
 					{card.kicker}
 				</div>
-				<div className="mb-2.5 font-display font-semibold text-[28px] uppercase leading-[30px] tracking-[0.02em]">
+				<div className="mb-2.5 font-display font-semibold text-[28px] transition-colors duration-300 group-hover:text-steel-700 uppercase leading-[30px] tracking-[0.02em]">
 					{card.title}
 				</div>
 				<p className="m-0 mb-[18px] text-[15px] text-ash-800 leading-6">

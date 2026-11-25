@@ -9,10 +9,11 @@ export function PackageLink({ pkg }: PackageLinkProps) {
 		<a
 			href={pkg.url}
 			target="_blank"
+			data-reveal
 			rel="noopener"
-			className="grid grid-cols-[minmax(0,1fr)_max-content] gap-x-4 border-rule border-b py-[18px] text-ink"
+			className="group grid grid-cols-[minmax(0,1fr)_max-content] gap-x-4 border-rule border-b py-[18px] text-ink"
 		>
-			<span className="wrap-anywhere font-display font-semibold text-[20px] leading-6 tracking-[0.02em]">
+			<span className="wrap-anywhere font-display font-semibold text-[20px] leading-6 tracking-[0.02em] transition duration-300 group-hover:translate-x-2 group-hover:text-steel-700">
 				{pkg.name}
 			</span>
 			<span className="whitespace-nowrap pt-1 font-display font-semibold text-[11px] text-steel-700 uppercase tracking-[0.16em]">

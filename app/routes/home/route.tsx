@@ -4,6 +4,7 @@ import { getContent } from "~/content";
 import { env } from "~/env";
 import { getLocale } from "~/lib/prefs.server";
 import { generateMeta } from "~/lib/seo";
+import { useReveal } from "~/lib/use-reveal";
 import type { Route } from "./+types/route";
 import { Background } from "./components/background";
 import { Capabilities } from "./components/capabilities";
@@ -35,6 +36,8 @@ export function meta({ data }: Route.MetaArgs) {
 
 export default function Home({ loaderData }: Route.ComponentProps) {
 	const { locale, profile, projects } = loaderData;
+
+	useReveal(`home:${locale}`);
 
 	return (
 		<>

@@ -22,7 +22,7 @@ export function WorkHeader({
 	const { t } = useAppTranslation();
 
 	return (
-		<header className="sticky top-0 z-20 flex flex-wrap items-center justify-between gap-x-6 gap-y-2 border-rule border-b bg-paper px-[clamp(20px,5vw,72px)] py-3">
+		<header className="scroll-progress sticky top-0 z-20 flex flex-wrap items-center justify-between gap-x-6 gap-y-2 border-rule border-b bg-paper px-[clamp(20px,5vw,72px)] py-3">
 			<Link
 				to="/"
 				className="font-display font-bold text-[15px] text-ink uppercase tracking-[0.16em]"
@@ -31,7 +31,7 @@ export function WorkHeader({
 			</Link>
 
 			<nav className="flex flex-wrap items-center gap-[22px] font-display font-semibold text-[13px] uppercase tracking-[0.12em]">
-				<Link to="/#work" className={linkClass}>
+				<Link to="/#work" className={`nav-link ${linkClass}`}>
 					{t("actions.allWork")}
 				</Link>
 				<LanguageToggle locale={locale} className={linkClass} />

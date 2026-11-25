@@ -1,6 +1,7 @@
 import { Blueprint } from "~/components/blueprint";
 import type { Locale } from "~/content/types";
 import { useAppTranslation } from "~/lib/i18n";
+import { useActiveSection } from "~/lib/use-active-section";
 import { LanguageToggle } from "./language-toggle";
 
 type SiteHeaderProps = {
@@ -17,6 +18,8 @@ const SECTIONS = [
 	{ href: "#code", key: "nav.openSource" },
 ] as const;
 
+const SECTION_IDS = SECTIONS.map((section) => section.href.slice(1));
+
 const linkClass = "text-ash-700 hover:text-steel";
 
 /**
@@ -25,9 +28,10 @@ const linkClass = "text-ash-700 hover:text-steel";
  */
 export function SiteHeader({ name, locale }: SiteHeaderProps) {
 	const { t } = useAppTranslation();
+	const active = useActiveSection(SECTION_IDS);
 
 	return (
-		<header className="sticky top-0 z-20 flex items-center justify-between gap-6 border-rule border-b bg-paper px-[clamp(20px,5vw,72px)] py-3">
+		<header className="scroll-progress sticky top-0 z-20 flex items-center justify-between gap-6 border-rule border-b bg-paper px-[clamp(20px,5vw,72px)] py-3">
 			<a
 				href="#top"
 				className="font-display font-bold text-[15px] text-ink uppercase tracking-[0.16em]"
@@ -37,7 +41,14 @@ export function SiteHeader({ name, locale }: SiteHeaderProps) {
 
 			<nav className="hidden items-center gap-[22px] font-display font-semibold text-[13px] uppercase tracking-[0.12em] lg:flex">
 				{SECTIONS.map((section) => (
-					<a key={section.href} href={section.href} className={linkClass}>
+					<a
+						key={section.href}
+						href={section.href}
+						className={`nav-link ${linkClass}`}
+						aria-current={
+							section.href === `#${active}` ? "location" : undefined
+						}
+					>
 						{t(section.key)}
 					</a>
 				))}

@@ -12,7 +12,10 @@ type FactListProps = {
  */
 export function FactList({ facts }: FactListProps) {
 	return (
-		<dl className="m-0 grid grid-cols-1 content-start gap-x-6 text-[15px] sm:grid-cols-[max-content_1fr]">
+		<dl
+			data-reveal
+			className="m-0 grid grid-cols-1 content-start gap-x-6 text-[15px] sm:grid-cols-[max-content_1fr]"
+		>
 			{facts.map((fact, index) => {
 				const closing =
 					index === facts.length - 1 ? "border-rule border-b" : "";

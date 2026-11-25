@@ -8,7 +8,7 @@ type TagGroupProps = {
 
 export function TagGroup({ group }: TagGroupProps) {
 	return (
-		<div>
+		<div data-reveal>
 			<div className="mb-3 font-display text-[20px]">{group.name}</div>
 			{group.items ? <TagList items={group.items} /> : null}
 			{group.body ? (

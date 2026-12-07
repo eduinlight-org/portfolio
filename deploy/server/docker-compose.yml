@@ -47,20 +47,6 @@ services:
       - 'traefik.http.middlewares.portfolio-https-redirect.redirectscheme.scheme=https'
       - 'traefik.http.middlewares.portfolio-https-redirect.redirectscheme.permanent=true'
 
-      # eduindev.com and www -> portfolio.eduindev.com, path kept. Temporary on
-      # purpose, so browsers do not cache it and the apex can be reused later.
-      - 'traefik.http.routers.portfolio-legacy.rule=Host(`eduindev.com`) || Host(`www.eduindev.com`)'
-      - 'traefik.http.routers.portfolio-legacy.entrypoints=websecure'
-      - 'traefik.http.routers.portfolio-legacy.tls.certresolver=letsencrypt'
-      - 'traefik.http.routers.portfolio-legacy.priority=50'
-      - 'traefik.http.routers.portfolio-legacy.middlewares=portfolio-moved'
-      - 'traefik.http.routers.portfolio-legacy-http.rule=Host(`eduindev.com`) || Host(`www.eduindev.com`)'
-      - 'traefik.http.routers.portfolio-legacy-http.entrypoints=web'
-      - 'traefik.http.routers.portfolio-legacy-http.priority=50'
-      - 'traefik.http.routers.portfolio-legacy-http.middlewares=portfolio-moved'
-      - 'traefik.http.middlewares.portfolio-moved.redirectregex.regex=^https?://(?:www\.)?eduindev\.com/(.*)'
-      - 'traefik.http.middlewares.portfolio-moved.redirectregex.replacement=https://portfolio.eduindev.com/$${1}'
-
 networks:
   traefik:
     external: true

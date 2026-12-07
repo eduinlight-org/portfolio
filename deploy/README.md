@@ -40,7 +40,7 @@ Traefik's `letsencrypt` resolver uses a Route53 DNS-01 challenge, and the existi
 Two details worth remembering:
 
 - **Router priority is 50, and it has to be.** The `k8s` router on the `wg-easy` container is a catch-all `HostRegexp(^.+\.eduindev\.com$)` at priority 10 that forwards every other subdomain (that's how `caxper.eduindev.com` reaches the homelab). `portfolio.eduindev.com` matches that regex too, so anything at or below 10 would be swallowed by it.
-- **The site used to live on the apex.** `eduindev.com` and `www.eduindev.com` are still routed here, but only to redirect to `portfolio.eduindev.com` with the path kept, so old links keep working. The redirect is a 302 on purpose: browsers do not cache it, which leaves the apex free to host something else. When that day comes, delete the `portfolio-legacy*` routers and the `portfolio-moved` middleware from `docker-compose.yml`.
+- **The site used to live on the apex.** `eduindev.com` and `www.eduindev.com` are no longer routed to this service and are not redirected here either — the apex is a different site now.
 
 `http` 301s to `https` on `portfolio.eduindev.com`.
 

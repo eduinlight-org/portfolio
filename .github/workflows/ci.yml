@@ -7,7 +7,7 @@ on:
     branches: [main]
 
 env:
-  SITE_URL: https://eduindev.com
+  SITE_URL: https://portfolio.eduindev.com
 
 # A push that lands while a deploy is running should supersede it, not race it.
 concurrency:
@@ -103,7 +103,7 @@ jobs:
           cache-from: type=gha
           cache-to: type=gha,mode=max
 
-      - name: Deploy to eduindev.com
+      - name: Deploy to portfolio.eduindev.com
         env:
           DEPLOY_KEY: ${{ secrets.DEPLOY_SSH_KEY }}
           DEPLOY_HOST: ${{ secrets.DEPLOY_HOST }}

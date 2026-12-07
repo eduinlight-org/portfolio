@@ -1,6 +1,6 @@
 # Deployment
 
-The site runs at **https://eduindev.com** on the Lightsail box (`51.44.40.82`), behind the Traefik that already fronts the other services there.
+The site runs at **https://portfolio.eduindev.com** on the Lightsail box (`51.44.40.82`), behind the Traefik that already fronts the other services there.
 
 ```
 push to main
@@ -35,14 +35,14 @@ scp deploy/server/docker-compose.yml deploy/server/deploy.sh \
 
 ## Routing
 
-Traefik's `letsencrypt` resolver uses a Route53 DNS-01 challenge, and the existing `*.eduindev.com` cert already carries the apex as a SAN, so no new certificate is issued for this service.
+Traefik's `letsencrypt` resolver uses a Route53 DNS-01 challenge, and the existing `*.eduindev.com` cert covers `portfolio.eduindev.com` and carries the apex as a SAN, so no new certificate is issued for this service.
 
 Two details worth remembering:
 
-- **Router priority is 50, and it has to be.** The `frps` service publishes a catch-all `HostRegexp(^.+\.eduindev\.com$)` router at priority 0 to forward tunnelled subdomains (that's how `caxper.eduindev.com` reaches the homelab). At the default priority `www.eduindev.com` would be swallowed by it — as it was before this service existed, which is why www used to return "no route found".
-- **The apex is not matched by that regex** (it requires a leading label), so `eduindev.com` was simply an unrouted 404 until now.
+- **Router priority is 50, and it has to be.** The `k8s` router on the `wg-easy` container is a catch-all `HostRegexp(^.+\.eduindev\.com$)` at priority 10 that forwards every other subdomain (that's how `caxper.eduindev.com` reaches the homelab). `portfolio.eduindev.com` matches that regex too, so anything at or below 10 would be swallowed by it.
+- **The site used to live on the apex.** `eduindev.com` and `www.eduindev.com` are still routed here, but only to redirect to `portfolio.eduindev.com` with the path kept, so old links keep working. The redirect is a 302 on purpose: browsers do not cache it, which leaves the apex free to host something else. When that day comes, delete the `portfolio-legacy*` routers and the `portfolio-moved` middleware from `docker-compose.yml`.
 
-`www` 301s to the apex, and `http` 301s to `https`.
+`http` 301s to `https` on `portfolio.eduindev.com`.
 
 ## Owner
 

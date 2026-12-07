@@ -31,28 +31,35 @@ services:
       - 'traefik.enable=true'
       - 'traefik.docker.network=traefik'
 
-      # HTTPS. Priority must beat the frps catch-all (priority 0), which would
-      # otherwise swallow www.eduindev.com via its `^.+\.eduindev\.com$` rule.
-      - 'traefik.http.routers.portfolio.rule=Host(`eduindev.com`) || Host(`www.eduindev.com`)'
+      # HTTPS. Priority must beat the `k8s` catch-all (priority 10), which would
+      # otherwise swallow portfolio.eduindev.com via its `^.+\.eduindev\.com$` rule.
+      - 'traefik.http.routers.portfolio.rule=Host(`portfolio.eduindev.com`)'
       - 'traefik.http.routers.portfolio.entrypoints=websecure'
       - 'traefik.http.routers.portfolio.tls.certresolver=letsencrypt'
       - 'traefik.http.routers.portfolio.priority=50'
-      - 'traefik.http.routers.portfolio.middlewares=portfolio-www'
       - 'traefik.http.services.portfolio.loadbalancer.server.port=3000'
 
-      # www -> apex. The regex simply does not match the apex, so the same
-      # middleware is a no-op there and one router can serve both hostnames.
-      - 'traefik.http.middlewares.portfolio-www.redirectregex.regex=^https?://www\.eduindev\.com/(.*)'
-      - 'traefik.http.middlewares.portfolio-www.redirectregex.replacement=https://eduindev.com/$${1}'
-      - 'traefik.http.middlewares.portfolio-www.redirectregex.permanent=true'
-
       # HTTP -> HTTPS
-      - 'traefik.http.routers.portfolio-http.rule=Host(`eduindev.com`) || Host(`www.eduindev.com`)'
+      - 'traefik.http.routers.portfolio-http.rule=Host(`portfolio.eduindev.com`)'
       - 'traefik.http.routers.portfolio-http.entrypoints=web'
       - 'traefik.http.routers.portfolio-http.priority=50'
       - 'traefik.http.routers.portfolio-http.middlewares=portfolio-https-redirect'
       - 'traefik.http.middlewares.portfolio-https-redirect.redirectscheme.scheme=https'
       - 'traefik.http.middlewares.portfolio-https-redirect.redirectscheme.permanent=true'
+
+      # eduindev.com and www -> portfolio.eduindev.com, path kept. Temporary on
+      # purpose, so browsers do not cache it and the apex can be reused later.
+      - 'traefik.http.routers.portfolio-legacy.rule=Host(`eduindev.com`) || Host(`www.eduindev.com`)'
+      - 'traefik.http.routers.portfolio-legacy.entrypoints=websecure'
+      - 'traefik.http.routers.portfolio-legacy.tls.certresolver=letsencrypt'
+      - 'traefik.http.routers.portfolio-legacy.priority=50'
+      - 'traefik.http.routers.portfolio-legacy.middlewares=portfolio-moved'
+      - 'traefik.http.routers.portfolio-legacy-http.rule=Host(`eduindev.com`) || Host(`www.eduindev.com`)'
+      - 'traefik.http.routers.portfolio-legacy-http.entrypoints=web'
+      - 'traefik.http.routers.portfolio-legacy-http.priority=50'
+      - 'traefik.http.routers.portfolio-legacy-http.middlewares=portfolio-moved'
+      - 'traefik.http.middlewares.portfolio-moved.redirectregex.regex=^https?://(?:www\.)?eduindev\.com/(.*)'
+      - 'traefik.http.middlewares.portfolio-moved.redirectregex.replacement=https://portfolio.eduindev.com/$${1}'
 
 networks:
   traefik:

@@ -121,6 +121,6 @@ The source design was drawn at desktop width with fixed grids and no media queri
 
 ## Deployment
 
-The site runs at https://eduindev.com on a Lightsail box behind a shared Traefik. Pushing to `main` builds an image on a **self-hosted** runner, pushes it to GHCR and rolls it out over SSH — every workflow job is pinned to `runs-on: self-hosted`.
+The site runs at https://portfolio.eduindev.com on a Lightsail box behind a shared Traefik. Pushing to `main` builds an image on a **self-hosted** runner, pushes it to GHCR and rolls it out over SSH — every workflow job is pinned to `runs-on: self-hosted`.
 
 `deploy/server/` mirrors what lives in `~/services/portfolio/` on the host; those files are not copied by the pipeline, so changing them here means scp-ing them across. Full detail, including why the Traefik router priority is 50 and how to roll back, is in [deploy/README.md](./deploy/README.md).

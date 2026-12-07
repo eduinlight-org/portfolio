@@ -37,7 +37,7 @@ pnpm dev
 
 ## Deployment
 
-Live at **https://eduindev.com**. Pushing to `main` runs the pipeline on a self-hosted runner: checks, then a production image pushed to GHCR and rolled out over SSH. See [deploy/README.md](./deploy/README.md) for the routing, the secrets and how to roll back.
+Live at **https://portfolio.eduindev.com**. Pushing to `main` runs the pipeline on a self-hosted runner: checks, then a production image pushed to GHCR and rolled out over SSH. See [deploy/README.md](./deploy/README.md) for the routing, the secrets and how to roll back.
 
 To build the image by hand — `VITE_SITE_URL` is baked in at build time, feeding the canonical links, Open Graph tags and the sitemap:
 

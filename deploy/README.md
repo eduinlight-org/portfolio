@@ -11,7 +11,7 @@ push to main
                                     docker pull → compose up → wait for healthy
 ```
 
-Every job is pinned to `runs-on: self-hosted` — the org runner `gh-runner-docker` (labels `self-hosted, Linux, X64, docker, homelab`).
+Every job is pinned to the org's self-hosted Linux runners, `gh-runner-docker*` (labels `self-hosted, Linux, X64, docker, homelab, kubectl`). The org also has macOS and Windows runners with no Docker, so a bare `runs-on: self-hosted` is not enough — a deploy that lands on one of them fails at the buildx step. The check job asks for `[self-hosted, Linux]`; the image and deploy jobs add `docker`.
 
 That runner image ships docker and git but **no ssh client**, so the deploy step runs ssh from a throwaway `alpine` container. The private key is piped in on stdin rather than bind-mounted (a bind mount would resolve against the docker host, not the runner container) or passed as an env var (readable via `docker inspect`). If openssh-client is ever added to the runner image, that step can collapse back to a plain `ssh` call.
 

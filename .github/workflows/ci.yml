@@ -17,7 +17,7 @@ concurrency:
 jobs:
   check:
     name: Lint, typecheck, test, build
-    runs-on: self-hosted
+    runs-on: [self-hosted, Linux]
     steps:
       - uses: actions/checkout@v4
 
@@ -48,7 +48,7 @@ jobs:
 
   image:
     name: Production image builds
-    runs-on: self-hosted
+    runs-on: [self-hosted, Linux, docker]
     if: github.event_name == 'pull_request'
     steps:
       - uses: actions/checkout@v4
@@ -69,7 +69,7 @@ jobs:
 
   deploy:
     name: Build image and deploy
-    runs-on: self-hosted
+    runs-on: [self-hosted, Linux, docker]
     needs: check
     if: github.ref == 'refs/heads/main' && github.event_name == 'push'
     permissions:
